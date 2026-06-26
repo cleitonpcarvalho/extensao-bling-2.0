@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Automasoluct - Notificações Bling OS",
+  "version": "2.0",
+  "description": "Dispara webhook no N8n ao mudar status de Ordem de Serviço no Bling, enviando automaticamente mensagens via WhatsApp.",
+  "permissions": ["scripting", "activeTab"],
+  "content_scripts": [
+    {
+      "matches": ["*://www.bling.com.br/ordem.servicos.php*"],
+      "js": ["config.js", "injected.js", "content.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["*://www.bling.com.br/ordem.servicos.php*"],
+      "js": ["injected.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ]
+}
